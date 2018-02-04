@@ -14,7 +14,7 @@
 
 > [[단축 명령어(Aliases)]]
 
-> [[최종 변수(final variable)]]
+> [[최종 변수(Final variable)]]
 
 > [[펑션(Function)]]
 
