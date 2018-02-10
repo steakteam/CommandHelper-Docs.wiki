@@ -12,11 +12,15 @@
 
 > [[시작하기]]
 
-> [[단축 명령어(Aliases)]]
+> [[단축 명령어(Alias)]]
 
 > [[최종 변수(Final variable)]]
 
 > [[펑션(Function)]]
+
+## 펑션
+
+> [[고급 펑션(Advanced Function)]]
 
 > [[연산자 구문(Operator syntax)]]
 
@@ -24,13 +28,21 @@
 
 > [[반복문(Loop)]]
 
+# 고급 가이드
+
 > [[배열(Array)]]
 
 > [[이벤트(Events)]]
 
 > [[클로저(Closure)]]
 
+> [[프로시저(Procedure)]]
+
+> [[권한(Permission)]]
+
 > [[확장기능(Extension)]]
+
+> [[로컬 패키지(Local Package)]]
 
 > [[용어집]]
 # 확장기능 개발
