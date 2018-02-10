@@ -12,11 +12,15 @@
 
 > [[시작하기]]
 
+> [[환경 설정(Setting up environment)]]
+
 > [[단축 명령어(Alias)]]
 
 > [[최종 변수(Final variable)]]
 
 > [[펑션(Function)]]
+
+> [[고급 설정(Advanced Setting)]]
 
 ## 펑션
 
@@ -32,7 +36,7 @@
 
 > [[배열(Array)]]
 
-> [[이벤트(Events)]]
+> [[이벤트(Event)]]
 
 > [[클로저(Closure)]]
 
