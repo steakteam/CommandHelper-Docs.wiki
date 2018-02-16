@@ -18,9 +18,9 @@
 
 > [[최종 변수(Final variable)]]
 
-> [[펑션(Function)]]
-
 > [[고급 설정(Advanced Setting)]]
+
+> [[펑션(Function)]]
 
 ## 펑션
 
