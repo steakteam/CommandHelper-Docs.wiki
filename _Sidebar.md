@@ -22,6 +22,8 @@
 
 > [[펑션(Function)]]
 
+> [[자료형(Class Type)]]
+
 ## 펑션
 
 > [[변수(Variable)]]
