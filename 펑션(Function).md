@@ -110,4 +110,4 @@ tmsg($player,
 
 # 다음 추천 강좌
 
-[[변수(Variable)]]
+[[자료형(Class Type)]]
