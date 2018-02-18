@@ -24,7 +24,7 @@
 
 > [[자료형(Class Type)]]
 
-## 펑션
+## 고급 펑션 및 변수
 
 > [[고급 펑션(Advanced Function)]]
 
