@@ -24,9 +24,9 @@
 
 ## 펑션
 
-> [[고급 펑션(Advanced Function)]]
-
 > [[변수(Variable)]]
+
+> [[고급 펑션(Advanced Function)]]
 
 > [[연산자 구문(Operator syntax)]]
 
