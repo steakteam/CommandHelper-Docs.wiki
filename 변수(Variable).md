@@ -83,7 +83,7 @@
 <pre>
 /storevalue = store_value('test', '테스트')
 
-/getvalue = msg(get('test'))
+/getvalue = msg(get_value('test'))
 </pre>
 >**결과:** `/getvalue` 를 하면 "null" 이 전송되지만, `/storevalue` 후 `/getvalue` 를 하면 "테스트" 가 전송됩니다. 서버를 껐다 켜고 `/storevalue` 를 하지 않고 `/getvalue` 를 해도 "테스트" 가 전송됩니다.
 
