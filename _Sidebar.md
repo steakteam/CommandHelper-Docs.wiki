@@ -16,7 +16,7 @@
 
 > [[단축 명령어(Alias)]]
 
-> [[최종 변수(Final variable)]]
+> [[변수(Variable)]]
 
 > [[고급 설정(Advanced Setting)]]
 
@@ -28,7 +28,7 @@
 
 > [[고급 펑션(Advanced Function)]]
 
-> [[변수(Variable)]]
+> [[i변수(IVariable)]]
 
 > [[연산자 구문(Operator syntax)]]
 
