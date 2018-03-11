@@ -65,11 +65,11 @@
 
 ### 예제 4.
 단축 명령어 혹은 원래 명령어에 띄어쓰기를 하고 싶을 때
-````coffeescript
+````
 /alias 1 hello world = /command1
 ````
 > `/alias 1 hello world` 를 입력하면 `/command1` 을 실행합니다. 하지만 `/alias` 와 같이 오른쪽의 단축 명령어와 완벽히 동일하지 않으면 다른 명령어로 취급되어 커맨드 헬퍼에서 처리하지 않습니다.
-````coffeescript
+````
 /alias 1 hello world = /command 1 bye world
 ````
 > `/alias 1 hello world` 를 입력하면 `/command 1 bye world` 를 실행합니다.
