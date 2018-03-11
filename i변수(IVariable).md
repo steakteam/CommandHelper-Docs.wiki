@@ -12,12 +12,12 @@ i변수를 선언하는 방법은 두가지가 있습니다.
 여기에서는 두가지 전부 알아보도록 하겠습니다.
 
 ### 예제 1.
-<pre>
+````coffeescript
 /test $player = >>>
     @player = $player
     msg(@player)
 <<<
-</pre>
+````
 >**결과:** 실행한 플레이어의 이름을 플레이어에게 보냅니다.
 
 변수(Variable) 와 비슷하게, **$** 이 **@** 으로 바뀌고 코드 작성시 값을 지정할 수 있다는 점만
@@ -25,16 +25,16 @@ i변수를 선언하는 방법은 두가지가 있습니다.
 바뀐 형태라고 생각하시면 됩니다. 이때 변수와 i변수의 이름은 겹쳐도 서로 다른 것으로 인식합니다.
 
 위 코드는
-<pre>
+````coffeescript
 /test $player = >>>
     assign(@player, $player)
     msg(@player)
 <<<
-</pre>
+````
 와 동일합니다.
 
 ### 예제 2.
-<pre>
+````coffeescript
 /test = >>>
     @variable = 1
     msg(@variable)
@@ -43,7 +43,7 @@ i변수를 선언하는 방법은 두가지가 있습니다.
 /test2 = >>>
     msg(@variable)
 <<<
-</pre>
+````
 >**결과:** `/test` 를 실행하면 "1" 이라는 메시지가 표시되지만, `/test2` 를 실행하면 변수가 비어있다는 오류가 납니다.
 
 변수는 내가 변수를 선언한 곳(명령어 블록 안이라면 명령어 블록 안, 바깥이라면 안팎 전부) 바깥에서는 사용할 수 없습니다.
@@ -63,11 +63,11 @@ i변수를 선언하는 방법은 두가지가 있습니다.
 `export()` 펑션을 이용하여 값을 저장하고, `import()` 펑션을 이용하여 값을 사용합니다.
 
 ### 예제.
-<pre>
+````coffeescript
 /exportvalue = export('test', '테스트')
 
 /importvalue = msg(import('test'))
-</pre>
+````
 >**결과:** `/importvalue` 를 하면 "null" 이 전송되지만, `/exportvalue` 후 `/importvalue` 를 하면 "테스트" 가 전송됩니다.
 
 전역 변수는 일반 변수와 달리 존재하지 않는 값을 찾으려고 하면 오류 대신 `null` 이 반환됩니다.
@@ -83,11 +83,11 @@ i변수를 선언하는 방법은 두가지가 있습니다.
 또한 네임스페이스라는 다른 기능이 있는데 이는 [[영구 변수(Persistence network)]] 에서 다룹니다.
 
 ### 예제.
-<pre>
+````coffeescript
 /storevalue = store_value('test', '테스트')
 
 /getvalue = msg(get_value('test'))
-</pre>
+````
 >**결과:** `/getvalue` 를 하면 "null" 이 전송되지만, `/storevalue` 후 `/getvalue` 를 하면 "테스트" 가 전송됩니다. 서버를 껐다 켜고 `/storevalue` 를 하지 않고 `/getvalue` 를 해도 "테스트" 가 전송됩니다.
 
 # 다음 추천 강좌

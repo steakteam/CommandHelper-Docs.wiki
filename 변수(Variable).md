@@ -156,14 +156,14 @@ $<이름> 부분이 해당 자리에 입력한 값이 됩니다.
 아직도 이해가 힘드시다면, 예제를 통해 이해해 보세요.
 
 ### 예제.
-<pre>
+````coffeescript
 /command [$a = 'hello'] = /origin $a
-</pre>
+````
 > **결과:** `/command` 를 입력하면 `/origin hello` 가 실행되며, `/command a` 를 입력하면 `/origin a` 가 실행된다.
 
-<pre>
+````coffeescript
 /command [$ = 'hello'] = /origin $
-</pre>
+````
 > **결과:** `/command` 를 입력하면 `/origin hello` 가 실행되며, `/command a b` 를 입력하면 `/origin a b` 가 실행된다.
 
 

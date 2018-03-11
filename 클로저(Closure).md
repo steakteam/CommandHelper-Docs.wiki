@@ -33,7 +33,7 @@ msg(closure(msg('message'))
 
 몇가지 예제와 함께 살펴보겠습니다.
 
-<pre>
+````coffeescript
 @player = 'ITSTAKE'
 @closure = closure(
     @message = '잇스테이크님 안녕하세요!'
@@ -41,7 +41,7 @@ msg(closure(msg('message'))
 )
 
 execute(@closure)
-</pre>
+````
 
 > 결과: @player 라는 변수는 정의되지 않기 때문에 Exception 발생.
 
@@ -60,14 +60,14 @@ execute(@closure)
 클로저에도 클로저를 만들 때 인수를 @var(ivarable) 을 통해 설정하거나 @arguments 배열을 통해 인수를 마음대로 받을 수 있습니다.
 
 ### 예제 1.
-<pre>
+````coffeescript
 @player_outside = 'ITSTAKE'
 @closure = closure(@player_in_closure,
     @message = @player_in_closure'님 안녕하세요!'
     tmsg(@player_in_closure, @message)
 )
 execute(@closure, @player_outside)
-</pre>
+````
 
 > 결과: ITSTAKE 라는 플레이어에게 "ITSTAKE 님 안녕하세요!" 라는 메시지가 전송됨.
 
@@ -78,7 +78,7 @@ execute 펑션에서 클로저 객체 다음 인수에서 지정한 인수 자�
 클로저에서의 변수 자리에 맞게 클로저 안에서 사용할 수 있습니다.(즉 @player_outside 가 execute 를 통해 @player_in_closure 로 삽입됨)
 
 ### 예제 2.
-<pre>
+````coffeescript
 @player1 = 'ITSTAKE'
 @player2 = 'EATSTEAK'
 @closure = closure(@player1, @player2,
@@ -86,9 +86,9 @@ execute 펑션에서 클로저 객체 다음 인수에서 지정한 인수 자�
     tmsg(@player1, @message)
 )
 execute(@closure, @player1, @player2)
-</pre>
+````
 
-<pre>
+````coffeescript
 @player1 = 'ITSTAKE'
 @player2 = 'EATSTEAK'
 @closure = closure(
@@ -96,7 +96,7 @@ execute(@closure, @player1, @player2)
     tmsg(@arguments[0], @message)
 )
 execute(@closure, @player1, @player2)
-</pre>
+````
 
 > 결과: 두 예제 다 ITSTAKE 라는 플레이어에게 "EATSTEAK 님의 메시지: ITSTAKE 님 안녕하세요!" 라는 메시지가 전송된다.
 
@@ -107,7 +107,7 @@ execute(@closure, @player1, @player2)
 클로저에서는 return() 펑션을 통해 클로저의 결과를 외부로 보낼 수 있습니다.
 
 ### 예제
-<pre>
+````coffeescript
 @closure = closure(@player,
     if(@player == 'ITSTAKE') {
         return("찐")
@@ -118,7 +118,7 @@ execute(@closure, @player1, @player2)
 msg(execute(@player, 'ITSTAKE'))
 msg(execute(@player, 'EATSTEAK'))
 msg(execute(@player, 'UNKNOWN'))
-</pre>
+````
 
 > 결과: 플레이어에게 "찐", "짭", ""(빈 메시지) 가 순서대로 출력됨.
 
@@ -132,7 +132,7 @@ msg(execute(@player, 'UNKNOWN'))
 하지만 테스트의 형식이 클로저는 각 값을 하나씩 받으며, 모두 boolean 을 반환해야 한다고 합니다.
 
 ### 예제 1.
-<pre>
+````coffeescript
 @array1 = array('ITSTAKE', 'EATSTEAK', 'ITSTAKE')
 @array2 = array('ITSTAKE', 'EATSTEAK', 'UNKNOWN')
 @closure = closure(@player,
@@ -143,7 +143,7 @@ msg(execute(@player, 'UNKNOWN'))
 )
 msg(array_every(@array1, @closure))
 msg(array_every(@array2, @closure))
-</pre>
+````
 
 > 결과: 실행한 플레이어에게 "true", "false" 라는 메시지가 차례로 전송됨.
 
@@ -159,16 +159,16 @@ array_every 의 설명에 따르면 closure 가 배열의 값을 각각 하나�
 이 펑션은 array 내부의 값을 전부 더해서 하나의 값으로 만듭니다. 클로저의 인수는 이전의 계산된 값, 다음 배열 값이고,
 두 값을 이용하여 계산을 한 것을 반환값으로 받습니다.
 
-<pre>
+````coffeescript
 @array = array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
 @closure = closure(@calculated_value, @next_value,
 	msg('calval:'@calculated_value', nextval:'@next_value)
 	return(@calculated_value + @next_value)
 )
 msg(array_reduce(@array, @closure))
-</pre>
+````
 
-> 결과: 실행한 플레이어에게 <pre>calval:1 , nextval: 2
+> 결과: 실행한 플레이어에게 ````coffeescriptcalval:1 , nextval: 2
 calval: 3 , nextval: 3
 calval: 6 , nextval: 4
 calval: 10, nextval: 5
@@ -178,7 +178,7 @@ calval: 28 , nextval: 8
 calval: 36, nextval: 9
 calval: 45, nextval: 10
 55
-</pre> 라는 메시지가 전송됨
+```` 라는 메시지가 전송됨
 
 # 주의점
 클로저는 메모리에서만 존재할 수 있는 객체이기 때문에,

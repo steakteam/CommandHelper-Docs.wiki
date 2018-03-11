@@ -6,18 +6,18 @@
 ## 단축 명령어 만들기
 단축 명령어를 만드려면 aliases.msa 파일 내부에 아래의 예제대로 적으면 됩니다.
 
-<pre>
+````coffeescript
 /단축_명령어 = /원래_명령어
-</pre>
+````
 
 위 구문을 입력하고 서버 상에서 `/reloadalias` 를 입력한 다음,
 서버의 명령어 창에서 `/단축_명령어` 을 입력하면 `/원래_명령어` 가 실행됩니다.
 
 ### 예제 1.
 
-<pre>
+````coffeescript
 /getoff = /stop
-</pre>
+````
 
 > `/getoff` 을 입력하면 서버에서 `/stop` 명령어가 실행됩니다.
 
@@ -29,34 +29,34 @@
 
 ### 예제 2.
 두개의 단축 명령어를 만들고 싶을 때
-<pre>
+````coffeescript
 /alias1 = /command1 /alias2 = /command2
-</pre>
+````
 > **작동하지 않음**
 
-<pre>
+````coffeescript
 /alias1 = /command1
 /alias2 = /command2
-</pre>
+````
 > `/alias1` -> `/command1` `/alias2` -> `/command2` 실행됨.
 
 하나의 단축 명령어는 무조건 새 줄에서 시작해야 합니다. 다른 단축 명령어의 뒤에 붙여서 추가할 수 없습니다.
 
 ### 예제 3.
 단축 명령어의 형식을 다르게 입력할 때.
-<pre>
+````coffeescript
 /alias1 =
 /command1
-</pre>
+````
 > **작동하지 않음**
 
-<pre>
+````coffeescript
 /alias1=/command1
-</pre>
+````
 
-<pre>
+````coffeescript
 /alias1=                    /command1
-</pre>
+````
 > `/alias1` 입력시 `/command1` 작동.
 
 한 단축 명령어를 끝내지 않고 다음 줄로 넘겨서 계속 입력할 수는 없습니다.
@@ -65,13 +65,13 @@
 
 ### 예제 4.
 단축 명령어 혹은 원래 명령어에 띄어쓰기를 하고 싶을 때
-<pre>
+````coffeescript
 /alias 1 hello world = /command1
-</pre>
+````
 > `/alias 1 hello world` 를 입력하면 `/command1` 을 실행합니다. 하지만 `/alias` 와 같이 오른쪽의 단축 명령어와 완벽히 동일하지 않으면 다른 명령어로 취급되어 커맨드 헬퍼에서 처리하지 않습니다.
-<pre>
+````coffeescript
 /alias 1 hello world = /command 1 bye world
-</pre>
+````
 > `/alias 1 hello world` 를 입력하면 `/command 1 bye world` 를 실행합니다.
 단순히 띄어쓰기를 포함하여 단축 명령어나 원래 명령어를 입력하면 동일하게 실행되지만, 단축 명령어는 aliases.msa 에 입력된 단축 명령어와 **완전히** 동일해야만 실행됩니다.
 
@@ -82,16 +82,16 @@
 이 문단에서는 그 방법을 알아봅니다.
 
 ### 예제 1.
-<pre>
+````coffeescript
 /kickandstop = /kickall \ /stop
-</pre>
+````
 > `/kickandstop` 을 입력하면 `/kickall` 실행 이후 `/stop` 이 실행됨.
 
 이렇게 실행하고자 하는 명령어들의 사이에 **\\**(역슬래시, 한국 키보드에선 원 기호) 를 입력하면 여러 명령어를 동시에 실행할 수 있으며, 동시에 실행되는 명령어 순서는 왼쪽부터 오른쪽입니다.
 
-<pre>
+````coffeescript
 /kickandstop = /kickall\/stop
-</pre>
+````
 > **제대로 작동하지 않음**
 
 _\\_(역슬래시) 사이는 항상 띄어쓰기가 적어도 하나는 있어야 합니다.
@@ -102,49 +102,49 @@ _\\_(역슬래시) 사이는 항상 띄어쓰기가 적어도 하나는 있어�
 예제를 통해 알아 봅시다.
 
 ### 예제 1.
-<pre>
+````coffeescript
 /alias1 = >>>
 /test \
 /test2
 <<<
-</pre>
+````
 > `/alias1` 실행시 `/test` 와 `/test2` 가 실행됨.
 
 오른쪽 실행하고 싶은 명령어의 자리에 `>>>` 을 입력하고,
 단축 명령어가 끝나는 자리에 `<<<` 을 입력하면 단축 명령어에서 여러 줄을 사용할 수 있습니다.
 ### 예제 2.
-<pre>
+````coffeescript
 /alias1 = >>>
 /test
 /test2
 <<<
-</pre>
+````
 > `/alias1` 실행시 `/test /test2` 가 실행됨.
 만약 역슬래시를 실행시키고 싶은 명령어들 사이에 넣지 않고 새 줄을 만들어 나눌 경우, 만든 새 줄은 띄어쓰기 한칸으로 인식됩니다.
 즉, 여러 명령어를 실행하고 싶다면 **역슬래시를 반드시 사용해야 합니다.**
 
 ### 예제 3.
-<pre>
+````coffeescript
 /alias1 = >>>
 /test
-</pre>
+````
 > **컴파일 오류**
 `>>>` 을 통해 단축 명령어를 열었지만 `<<<` 을 이용해 닫지 않는다면 오류가 발생하며 명령어를 사용할 수 없게 됩니다.
 
-<pre>
+````coffeescript
 /alias1 = >>
 /test
 <<
 > **컴파일 오류**
 여러 줄을 사용할 때에는 무조건 `>>>` 와 `<<<` 을 사용해야 합니다.
 
-<pre>
+````coffeescript
 /alias1 = >>>
 /alias2 = >>>
 /test
 <<<
 <<<
-</pre>
+````
 > `/alias1` 을 실행하면 `/alias2 = >>> /test <<<` 가 실행됨.
 `>>>` 을 이용해 선언한 단축 명령어의 내부에서 또 다른 단축 명령어는 만들 수 없습니다.
 
