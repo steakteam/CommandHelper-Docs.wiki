@@ -32,7 +32,7 @@
 
 > [[연산자 구문(Operator syntax)]]
 
-> [[논리 구문(Logic)]]
+> [[조건문(Condition)]]
 
 > [[반복문(Loop)]]
 
