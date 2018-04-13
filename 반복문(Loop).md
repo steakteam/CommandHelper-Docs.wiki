@@ -7,6 +7,7 @@
 대표적인 반복문으론 `for()` , `foreach()` , `while()` 문이 있습니다.
 
 ## `for()` 문
+`for()`
 
 ## `foreach()` 문
 
