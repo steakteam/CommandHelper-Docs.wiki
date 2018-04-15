@@ -18,8 +18,6 @@
 
 > [[변수(Variable)]]
 
-> [[고급 설정(Advanced Setting)]]
-
 > [[펑션(Function)]]
 
 > [[자료형(Class Type)]]
@@ -53,6 +51,8 @@
 > [[로컬 패키지(Local Package)]]
 
 > [[영구 변수(Persistence network)]]
+
+> [[고급 설정(Advanced Setting)]]
 
 > [[용어집]]
 # 확장기능 개발
