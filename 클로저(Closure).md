@@ -20,7 +20,7 @@ execute(closure(msg('message')))
 msg(closure(msg('message'))
 `
 
-> 결과: "msg('message')" 라는 메시지가 실행한 플레이어에게 전송됨.
+> **결과:** "msg('message')" 라는 메시지가 실행한 플레이어에게 전송됨.
 
 
 # 클로저의 인수 사용
@@ -43,7 +43,7 @@ msg(closure(msg('message'))
 execute(@closure)
 ````
 
-> 결과: @player 라는 변수는 정의되지 않기 때문에 Exception 발생.
+> **결과:** @player 라는 변수는 정의되지 않기 때문에 Exception 발생.
 
 위에 예제는 클로저 속에서 @player 라는 변수와 @message 라는 변수를 이용하여 ITSTAKE 라는 플레이어에게 "잇스테이크님 안녕하세요!"
 
@@ -69,7 +69,7 @@ execute(@closure)
 execute(@closure, @player_outside)
 ````
 
-> 결과: ITSTAKE 라는 플레이어에게 "ITSTAKE 님 안녕하세요!" 라는 메시지가 전송됨.
+> **결과:** ITSTAKE 라는 플레이어에게 "ITSTAKE 님 안녕하세요!" 라는 메시지가 전송됨.
 
 위에 예제에서 보이듯이, closure 에서 코드를 작성하기 전에 인수를 먼저 지정(@player_in_closure) 하고
 
@@ -98,7 +98,7 @@ execute(@closure, @player1, @player2)
 execute(@closure, @player1, @player2)
 ````
 
-> 결과: 두 예제 다 ITSTAKE 라는 플레이어에게 "EATSTEAK 님의 메시지: ITSTAKE 님 안녕하세요!" 라는 메시지가 전송된다.
+> **결과:** 두 예제 다 ITSTAKE 라는 플레이어에게 "EATSTEAK 님의 메시지: ITSTAKE 님 안녕하세요!" 라는 메시지가 전송된다.
 
 첫번째 예제에서는 여러개의 인수를 넣어 클로저에 보냈고,
 두번째 예제에서는 closure 에서 인수를 미리 정의하지 않고 @arguments 배열을 통해서 메시지를 보냈습니다.
@@ -120,7 +120,7 @@ msg(execute(@player, 'EATSTEAK'))
 msg(execute(@player, 'UNKNOWN'))
 ````
 
-> 결과: 플레이어에게 "찐", "짭", ""(빈 메시지) 가 순서대로 출력됨.
+> **결과:** 플레이어에게 "찐", "짭", ""(빈 메시지) 가 순서대로 출력됨.
 
 이 예제로 보아 closure 에서 return 을 이용하여 반환한 값은 execute 의 반환한 값과 똑같고, 클로저가 아무것도 반환하지 않았을 시 빈 값을 반환하는 것을 알 수 있습니다.
 
@@ -145,7 +145,7 @@ msg(array_every(@array1, @closure))
 msg(array_every(@array2, @closure))
 ````
 
-> 결과: 실행한 플레이어에게 "true", "false" 라는 메시지가 차례로 전송됨.
+> **결과:** 실행한 플레이어에게 "true", "false" 라는 메시지가 차례로 전송됨.
 
 array_every 의 설명에 따르면 closure 가 배열의 값을 각각 하나하나씩 받는다는 것을 통해
 우리는 **closure 의 인수가 배열의 값 하나** 라는 것을 알 수 있습니다. 그리고 받는 배열의 값을
@@ -168,7 +168,10 @@ array_every 의 설명에 따르면 closure 가 배열의 값을 각각 하나�
 msg(array_reduce(@array, @closure))
 ````
 
-> 결과: 실행한 플레이어에게 ````coffeescriptcalval:1 , nextval: 2
+> **결과:** 실행한 플레이어에게 
+
+````coffeescript
+calval:1 , nextval: 2
 calval: 3 , nextval: 3
 calval: 6 , nextval: 4
 calval: 10, nextval: 5
@@ -178,7 +181,8 @@ calval: 28 , nextval: 8
 calval: 36, nextval: 9
 calval: 45, nextval: 10
 55
-```` 라는 메시지가 전송됨
+```` 
+> 라는 메시지가 전송됨.
 
 # 주의점
 클로저는 메모리에서만 존재할 수 있는 객체이기 때문에,
