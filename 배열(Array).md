@@ -26,7 +26,7 @@ msg(array(1, 2, 3, 4, 5))
 ## 배열의 값 가져오기
 
 ````coffeescript
-msg(array(a, b, c, d, e)[1])
+msg(array('a', 'b', 'c', 'd', 'e')[1])
 ````
 > **결과:** b
 
