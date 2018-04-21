@@ -22,6 +22,8 @@
 
 > [[자료형(Class Type)]]
 
+> [[예외(Exception)]]
+
 ## 고급 펑션 및 변수
 
 > [[고급 펑션(Advanced Function)]]
