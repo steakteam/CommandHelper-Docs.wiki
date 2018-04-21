@@ -1,4 +1,3 @@
-> 이 문서는 **작성 중** 입니다.
 # 배열(Array) 란?
 배열은 어떠한 정보들을 나열한 것을 뜻합니다. 예를 들면 서버에 접속한 모든 플레이어들의 목록은 하나의 배열이라고 할 수 있습니다.
 
@@ -177,3 +176,68 @@ msg(array_contains(@array, 'Player4'))
 
 
 
+## 키가 주어진 배열 만들기
+
+키가 주어진 배열을 만드는 것은 간단합니다. 일반 `array()` 펑션을 이용해서 만들되, 만들 때 인덱스를 같이 지정해 주면 됩니다.
+
+````coffeescript
+@array = array('one': 1, 'two': 2)
+msg(@array)
+````
+> **결과:** `{one: 1, two: 2} 가 출력됨.
+
+위 예제를 통해 키가 있는 배열을 만들고 싶을 땐 `인덱스: 값, 인덱스: 값...` 의 형태로 배열 안에 써 주면 된다는 것을 알 수 있습니다.
+
+하지만 빈 배열을 `array()` 펑션을 통해서 만들면 일반 배열이 생성되기 때문에, 이 경우에만 `associative_array()` 펑션을 통해 따로 키가 주어진 배열을 만들 수도 있습니다.
+
+````coffeescript
+@array = array()
+msg(is_associative(@array)) # 주어진 값이 키가 있는 배열인지 확인하는 함수
+@aarray = associative_array()
+msg(is_associative(@aarray))
+````
+> **결과:** `false`, `true` 가 출력됨.
+
+## 키가 주어진 배열 수정하기
+
+키가 주어진 배열을 수정하는 것은 일반 배열과 비슷합니다.
+
+다른 점은 인덱스가 숫자 뿐만 아니라 문자열도 가능하며, 배열의 순서가 없어지기 때문에 `array_push()` 의 사용이 불가능합니다.
+
+````coffeescript
+@array = array('one': 1, 'two': 2, 3: 'three', 4: 'four') # 인덱스는 숫자 또는 문자열만 가능
+msg(@array['one']) # array_get(@array, 'one') 와 동일
+@array['two'] = 'two' # array_set(@array, 'two', 'two') 와 동일
+@array['9'] = 'nine' # 배열에 순서가 없어졌기 때문에 배열의 크기보다 훨씬 큰 인덱스도 array_set 으로 지정 및 추가 가능
+msg(@array)
+````
+> **결과:** `1` 이 출력되고 `{one: 1, two: two, 3: three, 4: four, 9: nine}` 이 출력됨.
+
+
+뿐만 아니라 `array_size()` 등등 일반 배열 전용을 제외한 모든 배열 관련 펑션들을 사용할 수 있습니다.
+# 주의점
+
+* 배열의 값은 어느 자료형이든 넣을 수 있습니다.
+
+* 배열의 인덱스는 **숫자, 문자(키가 있는 배열의 경우)** 만 가능합니다!
+
+# 다차원 배열
+
+만약 배열 안에 배열을 넣게 된다면 어떻게 될까요?
+
+물론 그 경우도 처리 가능합니다.
+
+예제를 통해 배열 안의 배열을 처리하는 방법을 알아보겠습니다.
+
+````coffeescript
+@array = array(array(1, 2, 3), array('a', 'b', 'c'), array('one': 1, 'two': 2, 'three': 3))
+msg(@array[0][0]) # array_get(array_get(@array, 0), 0) 과 같음
+@array[2]['one'] = 'one' # array_set(@array[2], 'one', 'one) 과 같음
+@array[1][] = 'd' # array_push(@array[1], 'd') 와 같음
+msg(@array)
+````
+> **결과:** `1` 출력 후 `{{1, 2, 3}, {a, b, c, d}, {one: one, two: 2, three: 3}}` 가 출력됨.
+
+물론 배열 안에 배열, 그 배열 안의 또 배열 이러한 식으로 배열 안에 배열을 무한대로 넣을 수 있습니다.
+
+물론 그렇게 배열의 차원이 높아질 수록 코드도 복잡해 지기 때문에 처리에 유의하시는 것이 좋습니다.
