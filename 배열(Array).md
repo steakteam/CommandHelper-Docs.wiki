@@ -208,7 +208,8 @@ msg(is_associative(@aarray))
 @array = array('one': 1, 'two': 2, 3: 'three', 4: 'four') # 인덱스는 숫자 또는 문자열만 가능
 msg(@array['one']) # array_get(@array, 'one') 와 동일
 @array['two'] = 'two' # array_set(@array, 'two', 'two') 와 동일
-@array['9'] = 'nine' # 배열에 순서가 없어졌기 때문에 배열의 크기보다 훨씬 큰 인덱스도 array_set 으로 지정 및 추가 가능
+@array['9'] = 'nine'
+# 배열에 순서가 없어졌기 때문에 배열의 크기보다 훨씬 큰 인덱스도 array_set 으로 지정 및 추가 가능
 msg(@array)
 ````
 > **결과:** `1` 이 출력되고 `{one: 1, two: two, 3: three, 4: four, 9: nine}` 이 출력됨.
