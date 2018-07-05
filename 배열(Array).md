@@ -235,7 +235,7 @@ msg(@array)
 ````coffeescript
 @array = array(array(1, 2, 3), array('a', 'b', 'c'), array('one': 1, 'two': 2, 'three': 3))
 msg(@array[0][0]) # array_get(array_get(@array, 0), 0) 과 같음
-@array[2]['one'] = 'one' # array_set(@array[2], 'one', 'one) 과 같음
+@array[2]['one'] = 'one' # array_set(@array[2], 'one', 'one') 과 같음
 @array[1][] = 'd' # array_push(@array[1], 'd') 와 같음
 msg(@array)
 ````
