@@ -1,3 +1,9 @@
+### 커맨드헬퍼는 폴더로 파일을 못 나누나요?
+
+plugins/CommandHelper/LocalPackages 에서 가능합니다.
+
+자세한 정보는 [LocalPackage 문서](https://github.com/steakteam/CommandHelper-Docs/wiki/%EB%A1%9C%EC%BB%AC-%ED%8C%A8%ED%82%A4%EC%A7%80%28Local-Package%29)를 확인하세요.
+
 ### 스크립팅 플러그인으로는 Skript 까지가 적당하고 커맨드헬퍼를 할 바엔 자바로 가는게 나을 것 같아요.
 
 Skript 는 쉽고 편리한 플러그인이 아닙니다. Skript 는 regex 패턴이 베이스인 언어이지만 구조적 한계때문에 언어 디자인을 깨면서까지 함수 개념을 추가로 도입한 플러그인으로, 순수 함수로만 이루어진 커맨드헬퍼에 비해 더 복잡하고 일관적이지 않습니다.
