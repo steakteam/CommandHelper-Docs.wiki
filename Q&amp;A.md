@@ -1,4 +1,4 @@
-### 커맨드헬퍼는 .ms, .msa 파일을 못 나누나요?
+### 커맨드헬퍼는 폴더로 스크립트 파일을 못 나누나요?
 
 plugins/CommandHelper/LocalPackages 에서 가능합니다.
 
