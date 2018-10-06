@@ -8,21 +8,18 @@
 > [확장기능 문서](https://steakteam.github.io/CommandHelper-Docs/Extensions.html)
 
 > [[초보자 가이드 대문|Home]]
-# 초보자 가이드
 
-> [[시작하기]]
+# 예제
 
-> [[환경 설정(Setting up environment)]]
+> [[Hello World!]]
 
-> [[단축 명령어(Alias)]]
+> [[커맨드 활용]]
 
-> [[변수(Variable)]]
+> [[변수 활용]]
 
-> [[펑션(Function)]]
+> [[랜덤 구현]]
 
-> [[자료형(Class Type)]]
-
-> [[기본 Q&A(Basic Q&A)]]
+> [[스코어보드]]
 
 ## 고급 펑션 및 변수
 
@@ -38,19 +35,9 @@
 
 # 고급 가이드
 
-> [[예외(Exception)]]
-
-> [[배열(Array)]]
-
-> [[이벤트(Event)]]
-
-> [[클로저(Closure)]]
-
 > [[프로시저(Procedure)]]
 
 > [[권한(Permission)]]
-
-> [[확장기능(Extension)]]
 
 > [[로컬 패키지(Local Package)]]
 
@@ -66,21 +53,3 @@
 > [[펑션 만들기]]
 
 > [[이벤트 만들기]]
-
-# 기타
-
-> [[용어집]]
-
-> [[Q&A]]
-
-# 예제
-
-> [[Hello World!]]
-
-> [[커맨드 활용]]
-
-> [[변수 활용]]
-
-> [[랜덤 구현]]
-
-> [[스코어보드]]
