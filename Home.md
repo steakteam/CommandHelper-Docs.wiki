@@ -1,8 +1,6 @@
-커맨드헬퍼 초보자 가이드에 오신 것을 환영합니다.
-
-해당 문서에는 공식 문서에서 설명하거나 설명하지 않는 부분을 다르게 정리하여 설명합니다.
-
-오른쪽 차례에서 보고 싶은 문서를 찾아보세요.
+커맨드헬퍼 예제 위키에 오신 것을 환영합니다.
+옆의 메뉴에서 예제들을 찾아보세요.
 
 
-[메인 페이지](https://steakteam.github.io/CommandHelper-Docs/)
+[메인 페이지](https://steakteam.github.io/CommandHelper-Docs/) / 
+[초보자 가이드](https://steakteam.github.io/CommandHelper-Docs/guides/)
