@@ -1,13 +1,11 @@
 # 메인
 > [메인](https://steakteam.github.io/CommandHelper-Docs/)
 
-> [API 문서](https://steakteam.github.io/CommandHelper-Docs/API.html)
-
-> [이벤트 API 문서](https://steakteam.github.io/CommandHelper-Docs/EventAPI.html)
+> [API 문서](https://steakteam.github.io/CommandHelper-Docs/versions.html)
 
 > [확장기능 문서](https://steakteam.github.io/CommandHelper-Docs/Extensions.html)
 
-> [[초보자 가이드 대문|Home]]
+> [초보자 가이드](https://steakteam.github.io/CommandHelper-Docs/guides)
 
 # 예제
 
