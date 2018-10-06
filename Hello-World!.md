@@ -8,7 +8,7 @@ msg('Hello World!') // 콘솔에 Hello World 라는 메세지를 출력합니다
 ## aliases.msa
 
 ```javascript
-/hello = msg('Hello World!') // 명령어를 입력한 대상에게 Hello World 라는 메세지를 출력합니다.
+/hello = msg('Hello World!') // hello 명령어를 입력한 대상에게 Hello World 라는 메세지를 출력합니다.
 ```
 
 # 설명
