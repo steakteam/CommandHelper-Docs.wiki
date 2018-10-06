@@ -1,4 +1,3 @@
-> 이 문서는 **작성 중** 입니다.
 # 이벤트(Event) 란?
 
 지금까지(가이드 목차에서 이 문서 위의 문서까지)는 구문을 실행할 방법은 두가지,
@@ -55,7 +54,8 @@ bind(player_join, null, null, @event) {
 
 아래 예제를 통해 커맨드헬퍼에서 이벤트 정보를 가져오는 법에 대해 알아보도록 하겠습니다.
 
-# 예제 1.
+## 예제 1.
+***main.ms***
 ````coffeescript
 bind(player_join, null, null, @event) {
     broadcast(@event)
@@ -66,3 +66,174 @@ bind(player_join, null, null, @event) {
 `bind()` 펑션의 4번째 인수는 방금도 설명했듯이 이벤트 코드 부분에서 이벤트 정보를 담을 i변수의 이름을 결정하는 것입니다.
 
 예를 들어 4번째 인수에서 변수의 이름을 `@e` 라고 설정했다면, 이벤트 코드 부분에서 `@e` 라는 i변수는 이벤트 정보의 배열을 담은 i변수가 되는 것이죠.
+
+그래서 주어진 변수 안에는 이벤트 데이터의 배열이 들어가게 되는 것입니다.
+
+## 예제 2.
+**_main.ms_**
+```coffeescript
+bind(player_join, null, null, @event) {
+     broadcast(@e['player'].'님이 서버에 접속하셨습니다!')
+}
+```
+> **결과:** EATSTEAK 라는 플레이어가 서버에 들어왔다고 가정하면, 서버 전체에 `EATSTEAK 님이 서버에 접속하셨습니다!` 라는 메시지가 표시됨.
+
+`@event` 변수는 방금 설명드릴 대로 이벤트 데이터의 **배열** 이 들어갑니다. 그러므로 일반적인 배열 변수처럼 `@array['key']` 와 같은 형식으로 사용할 수 있습니다. 이벤트 데이터 배열의 키 목록은 [이벤트 API](https://steakteam.github.io/CommandHelper-Docs/EventAPI.html) 문서에서 **이벤트 데이터** 부분의 각 이름(`~~~:` 부분 에서 `~~~`) 이 됩니다.
+
+# 이벤트 취소하기
+
+예를 들어, 어떤 월드에서는 블록을 놓지 못하게 하려면 어떻게 해야 할까요? 이벤트 취소 기능을 사용하면 이벤트가 실행되었을때 그 이벤트가 일어나지 않은 것처럼 할 수 있습니다.
+
+예제를 통해 이벤트의 취소 방법을 알아보겠습니다.
+
+## 예제 1.
+**_main.ms_**
+```coffeescript
+bind(block_break, null, null, @e) {
+    if(@e['location']['world'] == 'world') {
+        cancel()
+    }
+}
+```
+> **결과:** 플레이어가 `world` 월드의 블록을 부수려고 할 때, 블록을 부수려는 행동이 일어나지 않게 됩니다.
+
+이렇게 이벤트 내부에서 `cancel()` 펑션을 사용하면 해당 이벤트가 일어나지 않은 것처럼 할 수 있습니다.
+
+> _참고:_ 취소할 수 없는 이벤트도 존재합니다. 
+
+## 예제 2.
+**_main.ms_**
+```coffeescript
+bind(block_break, null, null, @e) {
+    if(@e['location']['world'] == 'world') {
+        cancel()
+    }
+    if(@e['player'] == 'EATSTEAK') {
+        cancel(false)
+    }
+}
+```
+> **결과:** `EATSTEAK` 플레이어를 제외한 플레이어가 `world` 월드의 블록을 부수려고 할 때, 블록을 부수려는 행동이 일어나지 않게 됩니다.
+
+만약 `cancel()` 펑션의 인수가 `false` 라면 이벤트의 취소를 하지 않게 할 수 있습니다.
+
+# 이벤트의 정보 수정하기
+
+이벤트를 취소하는 것 뿐만 아니라 이벤트가 일어나면 또 일어날 일을 수정할 수도 있습니다. 예를 들어, 플레이어가 블록을 놓았을 때 놓은 블록이 기반암이 되도록 바꾸고 싶다면 이벤트의 정보 수정 기능을 이용하는 것이 좋습니다.
+
+또한 이벤트에서 수정 가능한 정보는 한정되어 있습니다. 수정 가능한 정보의 목록은 [이벤트 API](https://steakteam.github.io/CommandHelper-Docs/EventAPI.html) 문서의 **수정 가능한 필드** 부분에서 알아보실 수 있습니다.
+
+## 예제 1.
+**_main.ms_**
+```coffeescript
+bind(block_place, null, null, @e) {
+    if(@e['player'] == 'EATSTEAK') {
+        modify_event('name', 'STONE')
+    }
+}
+```
+> **결과:** `EATSTEAK` 라는 플레이어가 어떠한 블록을 놓아도 돌이 놓아집니다.
+
+이벤트의 정보 수정은 `modify_event()` 펑션을 이용해 할 수 있습니다. 첫번째 인수는 필드 이름(이벤트 데이터 배열의 키 부분) 이며, 두번째 인수는 바꿀 데이터입니다. 바꿀 데이터의 종류는 필드의 종류에 따라 달라질 수 있습니다.
+
+
+# 이벤트의 사전 필터
+
+이벤트를 실행할 때, 조건문을 사용해서 조건을 설정할 수 있을 것입니다. 하지만 그렇게 할 경우 이벤트에 있는 코드를 실행하는 과정이 필요하기 때문에, 성능 면에서 비효율적일 수 있습니다.
+
+이럴 때 제공되는 것이 **사전 필터** 입니다. 사전 필터는 일부 필드에 한해 사용할 수 있으며, 고정된 값만 사용할 수 있습니다.
+
+## 예제 1.
+**_main.ms_**
+```coffeescript
+bind(block_place, null, array('player': 'EATSTEAK'), @e) {
+    modify_event('name', 'STONE')
+}
+```
+> **결과:** `EATSTEAK` 라는 플레이어가 어떠한 블록을 놓아도 돌이 놓아집니다.
+
+위에 있는 블록 변환 예제를 사전 필터를 사용하여 변경한 예제입니다. 이렇게 조건문이 하나 사라짐으로써 더 간단한 코드를 작성할 수 있음을 알 수 있습니다.
+
+# 이벤트의 등록 해제
+
+만약 어떤 이벤트를 딱 한번만 실행하게 하고 싶다면 어떻게 해야 할까요? 등록 해제 펑션을 이용하여 이미 등록된 이벤트를 해제하여 더 이상 실행되지 않도록 할 수 있습니다.
+
+## 예제 1.
+**_main.ms_**
+```coffeescript
+bind(player_join, null, null, @e) {
+    msg('커헬 리로드 후 처음으로 접속하셨습니다! 축하합니다!')
+    unbind()
+}
+```
+> **결과:** main.ms 에 있는 해당 코드가 실행된 이후 처음으로 들어온 플레이어에게만 `커헬 리로드 후 처음으로 접속하셨습니다! 축하합니다!` 메시지가 표시되고 그 이후엔 표시되지 않습니다.
+
+`bind()` 내부에 있는 이벤트 코드에서 인수 없이 `unbind()` 를 사용하면 해당 이벤트가 등록 해제됩니다.
+
+## 예제 2.
+***aliases.msa***
+```coffeescript
+/bind = >>>
+    store_value('eventname', bind(block_break, null, null, @e) {
+        msg(@e['block'])
+    })
+<<<
+
+/unbind = >>>
+    if(has_value('eventname')) {
+        unbind(get_value('eventname'))
+        clear_value('eventname')
+    }
+<<<
+```
+> **결과:** `/bind` 명령어 실행 후 블록을 부수면 블록의 정보가 블록을 부순 플레이어에게 표시되며, `/unbind` 명령어를 실행하면 더 이상 블록의 정보가 표시되지 않습니다.
+
+`bind()` 펑션은 반환값으로 이벤트 ID 를 반환합니다. 이 반환된 이벤트 ID 를 이용하면 `unbind()` 펑션의 인수로 이용해 이벤트를 등록 해제할 수 있습니다.
+
+# 이벤트의 옵션
+
+이벤트엔 중요도라던지, ID 설정이라던지 여러 설정을 할 수 있습니다. 이러한 설정에 대해 알아봅니다.
+
+## 예제 1.
+***aliases.msa***
+```coffeescript
+/bind = >>>
+    if(has_bind('break1'), die()) // break1 id 에 등록된 이벤트가 있으면 종료
+    bind(block_break, array('id': 'break1'), null, @e) {
+        msg(@e['block'])
+    })
+<<<
+
+/unbind = >>>
+    if(!has_bind('break1'), die()) // break1 id 에 등록된 이벤트가 없으면 종료
+    unbind('break1')
+<<<
+```
+> **결과:** `/bind` 명령어 실행 후 블록을 부수면 블록의 정보가 블록을 부순 플레이어에게 표시되며, `/unbind` 명령어를 실행하면 더 이상 블록의 정보가 표시되지 않습니다.
+
+옵션을 통해 id 를 설정하면 `unbind()` 펑션에서 사용할 수 있습니다.
+
+## 예제 2.
+```coffeescript
+bind(block_place, array('priority': 'low'), null, @e) {
+    modify_event('name', 'STONE')
+}
+
+bind(block_place, array('priority': 'high'), null, @e) {
+    modify_event('name', 'AIR')
+}
+```
+
+> **결과:** 플레이어가 블록을 놓으면 놓은 블록이 공기로 변합니다.
+
+중요도를 설정하여 이벤트의 실행 순위를 지정할 수 있습니다. 사용할 수 있는 중요도는 다음과 같습니다.
+
+* **Lowest:** 가장 낮은 중요도의 우선 순위이며, 완전 기본 이벤트가 전달됩니다. 가장 먼저 실행됩니다.
+* **Low:** 일반적인 중요도보다 조금 낮습니다. 여기서 가해진 수정도 이후 이벤트에 의해 덮어씌워질 수 있습니다.
+* **Normal:** 일반적인 중요도입니다. 하지만 더 높은 중요도에 의해 원래 코드대로 실행되지 않을 수 있습니다.
+* **Highest:** 가장 높은 중요도입니다. 이 중요도를 가진 이벤트의 코드는 무조건 쓰여진 대로 실행됩니다.
+* **Monitor:** 모니터 중요도는 highest 중요도보다 더 높지만 이벤트 데이터의 수정 등이 불가능합니다. 최종적으로 실행될 이벤트의 정보를 아는 데에 사용될 수 있습니다. 모니터 중요도의 이벤트는 취소되거나 사라진 이벤트도 여전히 정보를 받습니다. 그러므로 `is_cancelled()` 나 `is_consumed()` 펑션을 사용하는 중요도입니다.
+
+# 추가 펑션들
+
+위에 소개된 기능 외에도 `lock()` 이나 `consume()` 등의 펑션을 제공합니다. 이에 대해서 알고 싶다면 [API/이벤트 등록](https://steakteam.github.io/CommandHelper-Docs/3.3.2/API.html#EventBinding) 부분에서 확인하실 수 있습니다.
