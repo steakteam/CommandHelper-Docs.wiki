@@ -21,18 +21,6 @@
 
 > [[스코어보드]]
 
-## 고급 펑션 및 변수
-
-> [[고급 펑션(Advanced Function)]]
-
-> [[i변수(IVariable)]]
-
-> [[연산자 구문(Operator syntax)]]
-
-> [[조건문(Condition)]]
-
-> [[반복문(Loop)]]
-
 # 고급 가이드
 
 > [[프로시저(Procedure)]]
