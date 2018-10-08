@@ -4,7 +4,7 @@
 bind(inventory_click, null, array('virtual': true), @e) {
     @id = pinventory_holder()
     if (@id != 'ch.gui1') {
-        return()
+        die()
     }
     cancel()
     @clickedSlot = @e[rawslot]
