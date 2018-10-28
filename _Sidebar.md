@@ -3,7 +3,7 @@
 
 > [API 문서](https://steakteam.github.io/CommandHelper-Docs/versions.html)
 
-> [확장기능 문서](https://steakteam.github.io/CommandHelper-Docs/Extensions.html)
+> [확장기능 문서](https://steakteam.github.io/CommandHelper-Docs/extensions.html)
 
 > [초보자 가이드](https://steakteam.github.io/CommandHelper-Docs/guides)
 
