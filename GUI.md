@@ -68,7 +68,7 @@ bind(inventory_click, null, array('virtual': true), @e) {
 ### 환경
 확장기능 [CHVirtualChests](https://letsbuild.net/jenkins/job/CHVirtualChests/2/) 가 필요합니다.
 
-커맨드헬퍼 3.3.2, 버킷 1.12
+커맨드헬퍼 3.3.2, 버킷 1.7~1.12
 
 ### main.ms
 ```javascript
