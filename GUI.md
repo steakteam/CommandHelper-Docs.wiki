@@ -5,9 +5,7 @@
 ### main.ms
 ```javascript
 @id = 'ch.gui1' // GUI 구분을 위한 고유 id
-if (array_contains(get_virtual_inventories(), @id)) { // 이미 같은 id 로 생성된게 있다면
-	delete_virtual_inventory(@id) // 해당 id 의 GUI 를 제거
-}
+delete_virtual_inventory(@id) // 해당 id 의 GUI 를 제거 (이미 생성된게 있다면 갱신을 위해)
 @items = array( // GUI 인벤토리의 정보가 담긴 배열
 	12: array(
 		type: 1,
@@ -40,7 +38,7 @@ create_virtual_inventory(@id, 27, '타이틀', @items) // 해당 정보들(id, s
 // 프리필터로 virtual 이 true 인 경우 즉 create_virtual_inventory() 로 생성한 인벤토리만 처리
 bind(inventory_click, null, array('virtual': true), @e) {
     @id = pinventory_holder() // 클릭한 인벤토리의 id 를 불러옴
-    if (@id != 'ch.gui1') { // id 가 ch.gui1 이 아닐 경우
+    if (@id != 'ch.gui1') { // id 가 GUI 생성할 당시에 넣었던 ch.gui1 이 아닐 경우
         die() // 코드를 더이상 진행하지 않음
     }
     cancel() // 이벤트를 캔슬함으로써 플레이어가 한 동작(아이템 클릭, 드래그)을 취소시킴.
